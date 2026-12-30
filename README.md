@@ -49,3 +49,9 @@ Replace the demo products and imagery; confirm branding and policies; configure 
 ## License
 
 MIT. Retains the original Medusa copyright and license; development by Mad Mallard Solutions. See [UPSTREAM](docs/UPSTREAM.md), [AGENTS](AGENTS.md), [CONTRIBUTING](CONTRIBUTING.md), [SPRINTS](SPRINTS.md), [BACKLOG](BACKLOG.md), and [RELEASES](RELEASES.md).
+
+## Vercel and resource-constrained local tests
+
+See [Vercel deployment](docs/VERCEL.md) for the storefront project settings and required independent backend. Vercel is not a replacement for the persistent Medusa server. If the local Docker VM is short of memory, keep backend/database in Docker and run the storefront on the host via `./scripts/native-storefront.sh`. The port and database are unchanged.
+
+GitHub dependency alerts must be reviewed and remediated before public deployment. This demo retains the official starter lockfile.

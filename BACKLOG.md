@@ -10,3 +10,6 @@
 | P1 | Production build and HTTPS | Supported hosting, secure configuration, backups and restore test |
 | P1 | Store configuration | Persisted merchant branding, roles and permissions |
 | P2 | Analytics and merchandising | Privacy-aware funnel and inventory reporting |
+| P0 | Dependency security audit | Triage GitHub alerts and remediate applicable high/critical issues before external deployment |
+| P0 | Resource-limited test host | Ensure full checkout and storefront render without Docker OOM; use native storefront fallback if needed |
+| P1 | Vercel storefront | Approved public persistent backend, allowed Vercel plan, verified preview deploy |
