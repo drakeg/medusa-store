@@ -5,7 +5,7 @@ The full Medusa backend runs from Dockerfile.production on a persistent Node con
 ## Backend
 - Build the repository root using Dockerfile.production. Provide PORT, DATABASE_URL (secure Neon direct URL), JWT_SECRET, COOKIE_SECRET, MEDUSA_BACKEND_URL (HTTPS origin), STORE_CORS, ADMIN_CORS, AUTH_CORS. Secrets belong in host environment settings, never Git.
 - Run /app/scripts/cloud-migrate.sh once before launching the backend. The migration seeds the initial real catalog and store. Never point migration at an unrelated database.
-- Use HTTPS for admin and public API. Configure a durable volume for static uploads or a supported object storage provider before uploading merchant products. Use Redis for production event/workflow/lock infrastructure before scaling out.
+- Use HTTPS for admin and public API. Configure a durable volume for static uploads or a supported object storage provider before uploading merchant products. Provide REDIS_URL for durable Redis events, workflows, locking and sessions; no shared Redis instance with unrelated apps.
 - Verify /health, /app, region, products and a real manual-payment test order. Create first owner using Medusa's account creation; no default credentials.
 
 ## Vercel
