@@ -231,3 +231,7 @@ claude mcp add --transport http medusa-cloud https://cloud.medusajs.com/mcp # or
 - `.env` / `.env.local` — never commit, print, or copy secret values out of them. Edit `.env.template` instead when documenting a new variable.
 - Existing migrations in `src/modules/*/migrations/` — add a new migration rather than rewriting one that may already have run.
 - Don't run destructive DB commands (drops, resets) against the user's database without explicit confirmation.
+
+## Mad Mallard project operations
+
+Use the central [repository standards](https://github.com/drakeg/madmallard-repository-standards). Use feature/fix branches, PRs and required CI. Maintain README, SPRINTS, BACKLOG and RELEASES; verify badges against actual manifests and workflows. Preserve data, use non-default secrets, and keep local deployments configurable and accessible on the trusted LAN. Never expose live checkout until payments, taxes, shipping, policies, email, backups and security gates are verified. Do not replace Medusa's native commerce features with mock functionality.

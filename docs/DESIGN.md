@@ -1,0 +1,2 @@
+# Storefront design
+Fieldshop is provisional branding for the demo catalog. Use a muted green retail palette, strong editorial type, photography of actual catalog items, generous spacing and product-first navigation. Avoid unsubstantiated marketing claims, badges and decorative counters. Keep accessible focus indicators, mobile navigation, and consistent typography across checkout and account routes. Use native Medusa admin rather than duplicate merchant workflows.

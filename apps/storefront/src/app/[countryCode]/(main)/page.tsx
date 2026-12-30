@@ -1,5 +1,8 @@
 import { Metadata } from "next"
 
+import { listProducts } from "@lib/data/products"
+import ProductPreview from "@modules/products/components/product-preview"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
 import { listCollections } from "@lib/data/collections"
@@ -18,9 +21,9 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: STORE_NAME + " | Everyday essentials",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "Explore clothing and everyday essentials.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {
@@ -53,6 +56,7 @@ export default async function Home(props: {
     return null
   }
 
+  const { response: { products } } = await listProducts({ countryCode, queryParams: { limit: 4 } })
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
   const homeUrl = `${origin}/${countryCode}`
   const returnPolicies = buildRegionsReturnPolicies(regions)
@@ -89,6 +93,15 @@ export default async function Home(props: {
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
       <Hero />
+      <section className="content-container py-14">
+        <div className="flex items-baseline justify-between mb-7">
+          <h2 className="text-2xl font-semibold tracking-tight">Shop the essentials</h2>
+          <LocalizedClientLink href="/store" className="underline text-sm">View all products</LocalizedClientLink>
+        </div>
+        <ul className="grid grid-cols-2 small:grid-cols-4 gap-5">
+          {products.map((product) => <li key={product.id}><ProductPreview product={product} region={region} isFeatured /></li>)}
+        </ul>
+      </section>
       <div className="py-12">
         <ul className="flex flex-col gap-x-6">
           <FeaturedProducts collections={collections} region={region} />

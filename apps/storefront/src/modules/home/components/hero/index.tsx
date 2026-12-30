@@ -1,31 +1,20 @@
-import { Github } from "@medusajs/icons";
-import { Button, Heading } from "@modules/common/components/ui";
-const Hero = () => {
-  return (
-    <div className="h-[75vh] w-full border-b border-ui-border-base relative bg-ui-bg-subtle">
-      <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center small:p-32 gap-6">
-        <span>
-          <Heading
-            level="h1"
-            className="text-3xl leading-10 text-ui-fg-base font-normal"
-          >
-            Ecommerce Starter Template
-          </Heading>
-          <Heading
-            level="h2"
-            className="text-3xl leading-10 text-ui-fg-subtle font-normal"
-          >
-            Powered by Medusa and Next.js
-          </Heading>
-        </span>
-        <a href="https://github.com/medusajs/dtc-starter" target="_blank">
-          <Button variant="secondary">
-            View on GitHub <Github />
-          </Button>
-        </a>
-      </div>
-    </div>
-  );
-};
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
-export default Hero;
+export default function Hero() {
+  return (
+    <section className="bg-[#e8ece7]">
+      <div className="content-container grid items-center small:grid-cols-2 gap-8 py-12 small:py-20">
+        <div className="max-w-[540px]">
+          <p className="text-sm font-medium text-[#405950] mb-5">The everyday collection</p>
+          <h1 className="text-5xl small:text-6xl leading-[1.05] tracking-tight font-semibold text-[#203a32]">Good basics.<br/>Better days.</h1>
+          <p className="mt-6 text-lg leading-relaxed text-[#405950]">Explore comfortable clothing and simple essentials for wherever the day takes you.</p>
+          <LocalizedClientLink href="/store" className="inline-flex mt-8 bg-[#253b36] text-white px-7 py-4 text-sm font-semibold hover:bg-[#162c26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">Shop the collection</LocalizedClientLink>
+        </div>
+        <div className="relative aspect-[5/4] overflow-hidden bg-[#d5ddd5]">
+          {/* Demo image from the Medusa starter catalog. */}
+          <img src="https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png" alt="Classic crewneck sweatshirt" className="absolute inset-0 h-full w-full object-contain" />
+        </div>
+      </div>
+    </section>
+  )
+}

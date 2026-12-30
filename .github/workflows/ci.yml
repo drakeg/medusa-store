@@ -1,0 +1,27 @@
+name: Commerce smoke
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Boot isolated demo
+        run: ./scripts/setup.sh localhost
+      - name: Verify full demo order and storefront
+        run: node scripts/smoke.mjs --complete-demo-order
+      - name: Diagnostics
+        if: failure()
+        run: docker compose logs --tail 150
+      - name: Stop demo
+        if: always()
+        run: docker compose down

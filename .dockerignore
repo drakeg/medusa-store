@@ -1,0 +1,9 @@
+.git
+**/node_modules
+**/.medusa
+**/.next
+**/.turbo
+**/.env
+**/.env.local
+**/.env.*.local
+*.log
