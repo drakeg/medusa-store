@@ -26,7 +26,7 @@ The setup script creates a private .env containing random database and session s
 - Responsive Next.js storefront, catalog, variants, search, filters, collections, pricing and stock.
 - Cart, promotions, shipping address/methods, manual demo payment, order confirmation.
 - Customer registration/login, order history, addresses and profile.
-- Medusa administrator: catalog, inventory, orders, customers, promotions, regions, shipping options, currencies, tax settings and team access.
+- Medusa administrator: catalog, inventory, orders, customers, promotions, regions, shipping options, currencies, tax settings and team access (granular native RBAC is an enterprise feature and is not enabled).
 - Postgres persistent data and development uploads; official Medusa workflows.
 
 ## Test and development
