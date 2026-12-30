@@ -13,3 +13,4 @@
 | P0 | Dependency security audit | Triage GitHub alerts and remediate applicable high/critical issues before external deployment |
 | P0 | Resource-limited test host | Ensure full checkout and storefront render without Docker OOM; use native storefront fallback if needed |
 | P1 | Vercel storefront | Approved public persistent backend, allowed Vercel plan, verified preview deploy |
+| P0 | Cloud environment | Actual Medusa production build on persistent host, dedicated Neon database and Vercel storefront; no mocked commerce backend |
