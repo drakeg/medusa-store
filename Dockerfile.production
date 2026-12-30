@@ -1,0 +1,16 @@
+FROM node:22-bookworm-slim AS build
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ git ca-certificates curl && rm -rf /var/lib/apt/lists/* && corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY apps/backend/package.json apps/backend/package.json
+COPY apps/storefront/package.json apps/storefront/package.json
+RUN pnpm --filter @dtc/backend... install --frozen-lockfile
+COPY . .
+WORKDIR /app/apps/backend
+ENV MEDUSA_TELEMETRY_DISABLED=1
+RUN STORE_CORS=https://example.invalid ADMIN_CORS=https://example.invalid AUTH_CORS=https://example.invalid pnpm build
+RUN test -f .medusa/server/medusa-config.js && test -d .medusa/server/public/admin
+ENV NODE_ENV=production
+WORKDIR /app/apps/backend/.medusa/server
+EXPOSE 9000
+CMD ["/app/apps/backend/node_modules/.bin/medusa", "start", "--host", "0.0.0.0"]
