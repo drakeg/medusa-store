@@ -43,7 +43,7 @@ services:
   storefront:
     image: medusa-store-dev:local
     working_dir: /app/apps/storefront
-    command: ["pnpm", "dev", "--hostname", "0.0.0.0"]
+    command: ["pnpm", "dev", "--webpack", "--hostname", "0.0.0.0"]
     environment:
       MEDUSA_INTERNAL_URL: http://backend:9000
       NEXT_PUBLIC_MEDUSA_BACKEND_URL: ${BACKEND_URL}

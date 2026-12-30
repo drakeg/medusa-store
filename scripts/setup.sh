@@ -25,10 +25,10 @@ if ! grep -q '^MEDUSA_PUBLISHABLE_KEY=' .env; then
   printf 'MEDUSA_PUBLISHABLE_KEY=%s\n' "$key" >> .env
 fi
 docker compose up -d storefront
-for i in $(seq 1 60); do
+for i in $(seq 1 10); do
   url=$(sed -n 's/^STOREFRONT_URL=//p' .env)
-  if curl -fsS --max-time 15 "$url/" > /dev/null; then break; fi
-  if [[ "$i" == 60 ]]; then echo "Storefront is not ready" >&2; exit 1; fi
+  if curl -fsS --max-time 90 "$url/" > /dev/null; then break; fi
+  if [[ "$i" == 10 ]]; then echo "Storefront is not ready" >&2; exit 1; fi
   sleep 5
 done
 echo "Store and admin endpoints:"
