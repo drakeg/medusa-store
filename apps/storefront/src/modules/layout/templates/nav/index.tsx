@@ -18,6 +18,7 @@ export default async function Nav() {
 
   return (
     <div className="sticky top-0 inset-x-0 z-50 group">
+      {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && <div className="bg-[#253b36] text-white text-center py-2 text-xs">Demo storefront — no real payments or shipments</div>}
       <header className="relative h-16 mx-auto border-b duration-200 bg-white border-ui-border-base">
         <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
           <div className="flex-1 basis-0 h-full flex items-center">
@@ -32,7 +33,7 @@ export default async function Nav() {
               className="txt-compact-xlarge-plus hover:text-ui-fg-base uppercase"
               data-testid="nav-store-link"
             >
-              Medusa Store
+              {process.env.NEXT_PUBLIC_STORE_NAME || "Fieldshop"}
             </LocalizedClientLink>
           </div>
 

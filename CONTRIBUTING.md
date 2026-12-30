@@ -1,0 +1,2 @@
+# Contributing
+Read AGENTS.md and the centralized repository standards. Start a feature/fix branch from main, implement a coherent sprint, use frozen pnpm dependencies, verify the demo stack with scripts/smoke.mjs, document changes, and open a PR. Keep CI required checks and branch protection intact. Update badges from verified manifests/workflows; retain upstream licensing. Never commit .env, customer records, or API secrets.

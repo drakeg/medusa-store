@@ -51,6 +51,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
+      ...(process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL
+        ? [new URL("/static/**", process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL)]
+        : []),
       {
         protocol: "http",
         hostname: "localhost",

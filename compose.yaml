@@ -1,0 +1,63 @@
+name: medusa-store
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_DB: medusa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/setup.sh first}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa -d medusa"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  backend:
+    image: medusa-store-dev:local
+    build: .
+    working_dir: /app/apps/backend
+    command: ["sh", "-c", "pnpm exec medusa db:migrate && pnpm dev --host 0.0.0.0"]
+    environment:
+      DATABASE_URL: postgres://medusa:${POSTGRES_PASSWORD}@db:5432/medusa?sslmode=disable
+      STORE_CORS: ${STOREFRONT_URL},http://localhost:${STORE_PORT:-8088}
+      ADMIN_CORS: ${BACKEND_URL},http://localhost:${BACKEND_PORT:-9088}
+      AUTH_CORS: ${STOREFRONT_URL},${BACKEND_URL},http://localhost:${STORE_PORT:-8088},http://localhost:${BACKEND_PORT:-9088}
+      JWT_SECRET: ${JWT_SECRET:?Run scripts/setup.sh first}
+      COOKIE_SECRET: ${COOKIE_SECRET:?Run scripts/setup.sh first}
+      MEDUSA_BACKEND_URL: ${BACKEND_URL}
+    ports:
+      - "0.0.0.0:${BACKEND_PORT:-9088}:9000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/apps/backend/static
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 90
+    restart: unless-stopped
+  storefront:
+    image: medusa-store-dev:local
+    working_dir: /app/apps/storefront
+    command: ["pnpm", "dev", "--webpack", "--hostname", "0.0.0.0"]
+    environment:
+      MEDUSA_INTERNAL_URL: http://backend:9000
+      NEXT_PUBLIC_MEDUSA_BACKEND_URL: ${BACKEND_URL}
+      NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${MEDUSA_PUBLISHABLE_KEY:-}
+      NEXT_PUBLIC_DEFAULT_REGION: us
+      NEXT_PUBLIC_BASE_URL: ${STOREFRONT_URL}
+      NEXT_PUBLIC_STORE_NAME: ${STORE_NAME:-Fieldshop}
+      NEXT_PUBLIC_DEMO_MODE: "true"
+    ports:
+      - "0.0.0.0:${STORE_PORT:-8088}:8000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  database:
+  uploads:

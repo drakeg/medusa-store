@@ -9,6 +9,7 @@ export default function CheckoutLayout({
 }) {
   return (
     <div className="w-full bg-white relative small:min-h-screen">
+      {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && <div className="bg-[#253b36] text-white text-center py-2 text-xs">Test order only — no payment or shipment</div>}
       <div className="h-16 bg-white border-b ">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
@@ -29,7 +30,7 @@ export default function CheckoutLayout({
             className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
             data-testid="store-link"
           >
-            Medusa Store
+            {process.env.NEXT_PUBLIC_STORE_NAME || "Fieldshop"}
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
