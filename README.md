@@ -1,6 +1,6 @@
 # Medusa Store
 
-[![Medusa](https://img.shields.io/badge/Medusa-2.25.7-7c3aed?logo=medusa)](https://medusajs.com) [![Next.js](https://img.shields.io/badge/Next.js-16.5.1-black?logo=nextdotjs)](https://nextjs.org) [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![Medusa](https://img.shields.io/badge/Medusa-2.25.7-7c3aed?logo=medusa)](https://medusajs.com) [![Next.js](https://img.shields.io/badge/Next.js-16.5.1-black?logo=nextdotjs)](https://nextjs.org) [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/) [![Render](https://img.shields.io/badge/Render-hosting-46E3B7?logo=render&logoColor=black)](docs/CLOUD.md) [![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599?logo=neon&logoColor=black)](docs/CLOUD.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/drakeg/medusa-store/ci.yml?branch=main&label=commerce%20smoke)](https://github.com/drakeg/medusa-store/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/drakeg/medusa-store)](LICENSE) [![Issues](https://img.shields.io/github/issues/drakeg/medusa-store)](https://github.com/drakeg/medusa-store/issues) [![PRs](https://img.shields.io/github/issues-pr/drakeg/medusa-store)](https://github.com/drakeg/medusa-store/pulls) [![Release](https://img.shields.io/github/v/release/drakeg/medusa-store)](https://github.com/drakeg/medusa-store/releases)
 
@@ -50,9 +50,9 @@ Replace the demo products and imagery; confirm branding and policies; configure 
 
 MIT. Retains the original Medusa copyright and license; development by Mad Mallard Solutions. See [UPSTREAM](docs/UPSTREAM.md), [AGENTS](AGENTS.md), [CONTRIBUTING](CONTRIBUTING.md), [SPRINTS](SPRINTS.md), [BACKLOG](BACKLOG.md), and [RELEASES](RELEASES.md).
 
-## Vercel and resource-constrained local tests
+## Cloud deployment and resource-constrained local tests
 
-See [Vercel deployment](docs/VERCEL.md) for the storefront project settings and required independent backend. Vercel is not a replacement for the persistent Medusa server. If the local Docker VM is short of memory, keep backend/database in Docker and run the storefront on the host via `./scripts/native-storefront.sh`. The port and database are unchanged.
+Both storefront and Medusa backend can run on Render using the existing Neon database and Redis-compatible Key Value. See [cloud deployment](docs/CLOUD.md) for the reproducible setup. [Vercel deployment](docs/VERCEL.md) is an optional alternative for the storefront. If the local Docker VM is short of memory, keep backend/database in Docker and run the storefront on the host via `./scripts/native-storefront.sh`. The port and database are unchanged.
 
 GitHub dependency alerts must be reviewed and remediated before public deployment. This demo retains the official starter lockfile.
 
