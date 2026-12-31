@@ -22,6 +22,7 @@ The full Medusa backend runs from Dockerfile.production on a persistent Node con
 - Git deploy after backend health and CORS are confirmed. Do not use a substitute test API or expose the local camper network.
 
 ## Hosted installation
-- Render service: https://medusa-store-backend-431s.onrender.com (admin at /app); Render storefront: https://medusa-storefront-r19l.onrender.com. Prior Vercel URL: https://medusa-store-beta.vercel.app.
+- Cutover evidence: Render storefront and backend deploys live, homepage and all smoke routes HTTP 200, CORS preflight HTTP 204 with the new origin, manual-payment synthetic order persisted in Neon.
+- Render service: https://medusa-store-backend-431s.onrender.com (admin at /app); Render storefront: https://medusa-storefront-r19l.onrender.com. Prior Vercel storefront project is paused after successful cutover; retain the separate integration project that provisions Neon.
 - Dedicated Neon database medusa-store-db; migration and initial catalog seed completed. Render Key Value is configured separately via REDIS_URL; free plan is non-persistent.
 - The storefront sitemap queries the live catalog at request time, so independently deploying the frontend does not require the backend during compilation.

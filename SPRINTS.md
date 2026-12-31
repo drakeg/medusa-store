@@ -20,3 +20,8 @@
 - Storefront HTTP 200 for homepage, catalog, product, cart and account pages via host LAN address. Homepage HTML confirmed branded copy and seeded products.
 - Docker VM ran out of memory while compiling Next.js; backend and database are running in Docker, and native Next.js provides the LAN storefront fallback. No other containers stopped or volumes removed.
 - Admin sign-in with owner credentials, complete interactive browser checkout, visual review and remote CI remain outstanding. Review dependency alerts before external production.
+
+### Cloud consolidation — Render
+- Render Free storefront and backend are live using the existing Neon database and Redis-compatible Key Value. Production build and full smoke checks passed, including cart, shipping, manual payment, persisted synthetic order, homepage, catalog, product, cart and account routes.
+- Corepack cache persisted through the deployment artifact to remove runtime package download. CORS preflight returned 204 and the canonical storefront URL matches Render. Vercel storefront paused after validation; Neon integration retained.
+- No paid compute provisioned. Shared free usage allowance and durable uploads remain operational considerations.
