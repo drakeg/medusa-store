@@ -196,8 +196,8 @@ importers:
         specifier: ^7.17.5
         version: 7.29.21
       '@medusajs/types':
-        specifier: 2.25.7
-        version: 2.25.7(express@5.3.0)(redis@6.3.1(@opentelemetry/api@1.10.0))(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.0))
+        specifier: 2.25.9
+        version: 2.25.9(express@5.3.0)(redis@6.3.1(@opentelemetry/api@1.10.0))(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.0))
       '@types/lodash':
         specifier: ^4.14.195
         version: 4.17.25
@@ -2071,6 +2071,21 @@ packages:
 
   '@medusajs/types@2.25.7':
     resolution: {integrity: sha512-BP/DUo5H0s9v5BZxZz7kvr3/6RjXsv/rgkmdpDa1anDB2uhTMKvjgUd1ueUdpun5oCeCB/8XCK9XpKDI45eJTQ==}
+    engines: {node: '>=22.22.0'}
+    peerDependencies:
+      express: ^5.3.0
+      redis: ^6.3.0
+      vite: '>=5'
+    peerDependenciesMeta:
+      express:
+        optional: true
+      redis:
+        optional: true
+      vite:
+        optional: true
+
+  '@medusajs/types@2.25.9':
+    resolution: {integrity: sha512-gaf3TREeRIGgeqiMZMyWaM5Txenw95zkV4q2wkPNcIrAsEpsL31TkTDAVw++Q3QRtmW/oOYOUdtS5KVkSsH3/A==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       express: ^5.3.0
@@ -11072,7 +11087,7 @@ snapshots:
       redis: 6.3.1(@opentelemetry/api@1.10.0)
       vite: 8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.0)
 
-  '@medusajs/types@2.25.7(express@5.3.0)(redis@6.3.1(@opentelemetry/api@1.10.0))(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.0))':
+  '@medusajs/types@2.25.9(express@5.3.0)(redis@6.3.1(@opentelemetry/api@1.10.0))(vite@8.3.8(@types/node@22.20.5)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.0))':
     dependencies:
       bignumber.js: 11.1.5
     optionalDependencies:
