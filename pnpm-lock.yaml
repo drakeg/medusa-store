@@ -14,8 +14,8 @@ importers:
   .:
     devDependencies:
       '@medusajs/eslint-plugin':
-        specifier: 2.25.7
-        version: 2.25.7(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
+        specifier: 2.25.8
+        version: 2.25.8(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
       eslint:
         specifier: ^9.39.4
         version: 9.39.5(jiti@2.7.0)
@@ -1782,8 +1782,8 @@ packages:
       react-router-dom:
         optional: true
 
-  '@medusajs/eslint-plugin@2.25.7':
-    resolution: {integrity: sha512-i6oe3TPMUPrfsD6kHnD5eF9gn+gKR7E1Aq60rVU6MZUGpfRDiloJDrBxbN9N3RLEIl/wVo7qJoEgMSOIW2mIDw==}
+  '@medusajs/eslint-plugin@2.25.8':
+    resolution: {integrity: sha512-P1+cFft9bjABTw65H260ZneLrnu0+QieTyNipL8mtPmO/Ig6irzbCy7LyGyTmQpPAOBSt4F8Mw/AKQfO2ph6yg==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -10584,7 +10584,7 @@ snapshots:
       - vest
       - yup
 
-  '@medusajs/eslint-plugin@2.25.7(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)':
+  '@medusajs/eslint-plugin@2.25.8(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)':
     dependencies:
       '@typescript-eslint/parser': 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
       '@typescript-eslint/utils': 8.74.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
